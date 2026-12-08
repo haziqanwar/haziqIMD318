@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>EDUCATION|ZIQ SITEn</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mogra&display=swap" rel="stylesheet">
+<link rel="icon" type="image/x-icon" href="meme 3.png">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">
+      <img src="picture/kiva logo.jpg">
+    </div>
+    <div class="topnav">
+        <a href="index.html" target=_self title="This take you to home">Home</a>
+        <a href="biodata.html" target=_self title="This take you to biodata">Biodata</a>
+        <a href="experience.html"  target=_self title="This take you to experience">Experience</a>
+        <a class="active" href="education.html" target=_self title="This take you to education">Education</a>
+        <a href="family.html" target=_self title="This take you to family">Family</a>
+        <a href="gallery.html"  target=_self title="This take you to gallery">Gallery</a>
+    </div>
+
+    <div class="nav-search">
+        <input type="search" id="siteSearch" placeholder="Search anything..." autocomplete="off">
+        <button type="button" onclick="searchWebsite()">
+            <span>⌕</span>
+        </button>
+    </div>
+</nav>
+
+<!--Script for Search Bar-->
+<script>
+function searchWebsite() {
+
+    let input = document.getElementById("siteSearch")
+        .value.toLowerCase().trim();
+
+    let pages = [
+        {
+            keywords: ["home", "main", "welcome"],
+            link: "index.html"
+        },
+        {
+            keywords: ["biodata", "about me", "personal", "profile"],
+            link: "biodata.html"
+        },
+        {
+            keywords: ["experience"],
+            link: "experience.html"
+        },
+        {
+            keywords: ["education", "school", "study", "university"],
+            link: "education.html"
+        },
+        {
+            keywords: ["family", "parents", "siblings", "relatives"],
+            link: "family.html"
+        },
+        {
+            keywords: ["gallery", "pictures", "photos", "images"],
+            link: "gallery.html"
+        }
+    ];
+
+    let result = pages.find(page =>
+        page.keywords.some(keyword =>
+            keyword.includes(input) || input.includes(keyword)
+        )
+    );
+
+    if (result && input !== "") {
+        window.location.href = result.link;
+    } else {
+        alert("Sorry! No matching page was found.");
+    }
+
+}
+
+document.getElementById("siteSearch").addEventListener("keypress", function(event) {
+
+    if (event.key === "Enter") {
+        searchWebsite();
+    }
+
+});
+</script>
+
+<div class="title-text">
+  <h1>EDUCATION JOURNEY</h1>
+</div>
+
+<div class="guide-text">
+  <p>Click on the logo to go to official site</p>
+</div>
+<br>
+<div class="skkb">
+  <a href="https://www.facebook.com/SkKebunBaharu/" target=_blank title="This take you to official Facebook of SKKB">
+    <img src="picture/logo skkb.jpg">
+  </a>
+  <div class="education-info"></div>
+  <h3>Sekolah Rendah Kebangsaan Kebun Baharu</h3>
+  <ul class="custom-list">
+    <li>2011-2016</li>
+    <li>UPSR</li>
+  </ul>  
+</div> 
+<br>
+<div class="srakb">
+  <a href="https://www.facebook.com/sra.kebunbaharu.7/" target=_blank title="This take you to official Facebook of SRAKB">
+    <img src="picture/logo srakb.jpg">
+  </a>
+  <div class="education-info"></div>
+  <h3>Sekolah Rendah Agama Kebun Baharu</h3>
+  <ul>
+    <li>2011-2016</li>
+    <li>PSRA</li>
+  </ul>  
+</div> 
+<br>
+<div class="smktpg">
+  <a href="https://www.facebook.com/p/SMK-Telok-Panglima-Garang-100078059007549/" target=_blank title="This take you to official Facebook of SMKTPG">
+    <img src="picture/logo smktpg.webp">
+  </a>
+  <div class="education-info"></div>
+  <h3>Sekolah Menengah Kebangsaan Telok Panglima Garang</h3>
+  <ul class="custom-list">
+    <li>2017-2021</li>
+    <li>SPM</li>
+  </ul>  
+</div> 
+<br>
+<div class="uitm">
+  <a href="https://www.uitm.edu.my/en/" target=_blank title="This take you to official website of UiTM">
+    <img src="picture/logo uitm.png">
+  </a>
+  <div class="education-info"></div>
+  <h3>Universiti Teknologi MARA</h3>
+  <ul>
+    <li>2024-2027</li>
+    <li>Diploma in Information Management</li>
+  </ul>  
+</div> 
+
+<br>
+
+<table>
+  <tr>
+    <th>Institution</th>
+    <th>Year</th>
+    <th>Education Level</th>
+  </tr>
+  <tr>
+    <td>SKKB</td>
+    <td>2011-2016</td>
+    <td>UPSR</td>
+  </tr>
+  <tr>
+    <td>SRKAB</td>
+    <td>2011-2016</td>
+    <td>PSRA</td>
+  </tr>
+  <tr>
+    <td>SMKTPG</td>
+    <td>2017-2021</td>
+    <td>SPM</td>
+  </tr>
+  <tr>
+    <td>UiTM</td>
+    <td>2024-2027</td>
+    <td>Diploma in Information Management</td>
+  </tr>
+</table>
+
+<br>
+
+<div class="audio">
+    <audio controls autoplay>
+        <h2>My favourite song</h2>
+        <source src="Yiruma, (이루마) - River Flows in You.mp3">
+    </audio>
+</div>
+
+<footer>
+  <p>© 2026 Made Original by Haziq</p>
+  <p>Created: 10.11.2026</p>
+  <p>Last updated: 7.13.2026</p>
+</footer>
+
+</body>
+</html>

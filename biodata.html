@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BIODATA|ZIQ SITE</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mogra&display=swap" rel="stylesheet">
+<link rel="icon" type="image/x-icon" href="meme 2.webp">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">
+        <img src="picture/kiva logo.jpg">
+    </div>
+    <div class="topnav">
+        <a href="index.html" target=_self title="This take you to home">Home</a>
+        <a class="active" href="biodata.html" target=_self title="This take you to biodata">Biodata</a>
+        <a href="experience.html"  target=_self title="This take you to experience">Experience</a>
+        <a href="education.html" target=_self title="This take you to education">Education</a>
+        <a href="family.html" target=_self title="This take you to family">Family</a>
+        <a href="gallery.html"  target=_self title="This take you to gallery">Gallery</a>
+    </div>
+
+    <div class="nav-search">
+        <input type="search" id="siteSearch" placeholder="Search anything..." autocomplete="off">
+        <button type="button" onclick="searchWebsite()">
+            <span>⌕</span>
+        </button>
+    </div>
+</nav>
+
+<!--Script for Search Bar-->
+<script>
+function searchWebsite() {
+
+    let input = document.getElementById("siteSearch")
+        .value.toLowerCase().trim();
+
+    let pages = [
+        {
+            keywords: ["home", "main", "welcome"],
+            link: "index.html"
+        },
+        {
+            keywords: ["biodata", "about me", "personal", "profile"],
+            link: "biodata.html"
+        },
+        {
+            keywords: ["experience"],
+            link: "experience.html"
+        },
+        {
+            keywords: ["education", "school", "study", "university"],
+            link: "education.html"
+        },
+        {
+            keywords: ["family", "parents", "siblings", "relatives"],
+            link: "family.html"
+        },
+        {
+            keywords: ["gallery", "pictures", "photos", "images"],
+            link: "gallery.html"
+        }
+    ];
+
+    let result = pages.find(page =>
+        page.keywords.some(keyword =>
+            keyword.includes(input) || input.includes(keyword)
+        )
+    );
+
+    if (result && input !== "") {
+        window.location.href = result.link;
+    } else {
+        alert("Sorry! No matching page was found.");
+    }
+
+}
+
+document.getElementById("siteSearch").addEventListener("keypress", function(event) {
+
+    if (event.key === "Enter") {
+        searchWebsite();
+    }
+
+});
+</script>
+
+<div class="title-text">
+    <h1>LET'S GET TO KNOW ME</h1>
+</div>
+
+<div class="bio-picture">
+    <img src="picture/ziq.jpeg">
+    <div>
+        <h2>Hi, my name is <span>Haziq</span></h2>
+        <p>I am student at Universiti Teknologi MARA and taking course Diploma in Information Management. The puepose of this website to get to know me by knowing my hobby, interest and information.</p>
+
+        <p>The other purpose this website being created for IMD 318, Introduction to Web Content Management & Design Criteria </p>
+
+        <p>My <a href= "#hobby">hobby</a> is collect <sub>figurine</sub> and playing <a href="games.html"> games.</a> Ususally for game, I play during have a free time or boring. For collect figurine, if I have some extra money I will bought it if the price affordable. </p>
+
+        <p>Usually, what I do during weekend:-</p>
+        <ol type="1">
+            <li>Eat</li>
+            <li>Sleep</li>
+        </ol>  
+        <p>I stay at Telok Panglima Garang, Selangor with my family. </p>
+    </div>
+</div>
+
+<!--Hobby Section-->
+<section class="hobby" id="hobby">
+    <h2>Hobby</h2>
+    <p>My hobby is collect figurine and playing games.</p>
+    <div class="row">
+        <div class="column">
+            <div class="content">
+                <img src="picture/hobby 1.jpeg" style="width:100%">
+                <h3>Figurine</h3>
+                <p>Figurine that usually I collect is from tokusatsu series which is Kamen rider, Ultraman or Super Sentai</p>
+            </div>
+        </div>
+
+        <div class="column">
+            <div class="content">
+                <img src="picture/hobby 2.jpeg" style="width:100%">
+                <h3>Figurine</h3>
+                <p>Figurine that usually I collect is from tokusatsu series which is Kamen rider, Ultraman or Super Sentai</p>
+            </div>
+        </div>
+
+        <div class="column">
+            <div class="content">
+                <img src="picture/hobby 3.jpeg" style="width:100%">
+                <h3>Figurine</h3>
+                <p>Figurine that usually I collect is from tokusatsu series which is Kamen rider, Ultraman or Super Sentai</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!--Game Section-->
+<section class="game">
+    <h2>Game</h2>
+    <p>The game usually I play is Genshin Impact</p>
+    <div class="game-picture">
+        <img src="picture/genshin.jpg">
+    <div>
+        <h2><span>Genshin Impact</span></h2>
+        <p>This game basically focus on story which is one of the twin siblings go on adventure to find their long lost twin.</p>
+
+        <p>The twin that go on adventure go through Seven Nations to find the clue where is their long sister/brother. </p>
+
+        <p>When the adventure start, they need to settle the problem each of the nations so that they can continue their journey</p>
+
+        <p>The twin being accompanying by their journey partner's Paimon</p>
+    </div>
+</section>
+
+<br>
+
+<div class="audio">
+    <audio controls autoplay>
+        <h2>My favourite song</h2>
+        <source src="Yiruma, (이루마) - River Flows in You.mp3">
+    </audio>
+</div>
+
+
+<footer>
+    <p>© 2026 Made Original by Haziq</p>
+    <p>Created: 10.11.2026</p>
+    <p>Last updated: 7.13.2026</p>
+</footer>
+
+</body>
+</html>

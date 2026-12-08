@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>GALLERY|ZIQ SITE</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mogra&display=swap" rel="stylesheet">
+<link rel="icon" type="image/x-icon" href="meme 6.webp">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">
+      <img src="picture/kiva logo.jpg">
+    </div>
+    <div class="topnav">
+        <a href="index.html" target=_self title="This take you to home">Home</a>
+        <a href="biodata.html" target=_self title="This take you to biodata">Biodata</a>
+        <a href="experience.html"  target=_self title="This take you to experience">Experience</a>
+        <a href="education.html" target=_self title="This take you to education">Education</a>
+        <a href="family.html" target=_self title="This take you to family">Family</a>
+        <a class="active" href="gallery.html"  target=_self title="This take you to gallery">Gallery</a>
+    </div>
+
+    <div class="nav-search">
+        <input type="search" id="siteSearch" placeholder="Search anything..." autocomplete="off">
+        <button type="button" onclick="searchWebsite()">
+            <span>⌕</span>
+        </button>
+    </div>
+</nav>
+
+<!--Script for Search Bar-->
+<script>
+function searchWebsite() {
+
+    let input = document.getElementById("siteSearch")
+        .value.toLowerCase().trim();
+
+    let pages = [
+        {
+            keywords: ["home", "main", "welcome"],
+            link: "index.html"
+        },
+        {
+            keywords: ["biodata", "about me", "personal", "profile"],
+            link: "biodata.html"
+        },
+        {
+            keywords: ["experience"],
+            link: "experience.html"
+        },
+        {
+            keywords: ["education", "school", "study", "university"],
+            link: "education.html"
+        },
+        {
+            keywords: ["family", "parents", "siblings", "relatives"],
+            link: "family.html"
+        },
+        {
+            keywords: ["gallery", "pictures", "photos", "images"],
+            link: "gallery.html"
+        }
+    ];
+
+    let result = pages.find(page =>
+        page.keywords.some(keyword =>
+            keyword.includes(input) || input.includes(keyword)
+        )
+    );
+
+    if (result && input !== "") {
+        window.location.href = result.link;
+    } else {
+        alert("Sorry! No matching page was found.");
+    }
+
+}
+
+document.getElementById("siteSearch").addEventListener("keypress", function(event) {
+
+    if (event.key === "Enter") {
+        searchWebsite();
+    }
+
+});
+</script>
+
+<div class="title-text">
+    <h1>GALLERY</h1>
+</div>
+
+
+<!-- The four columns -->
+<div class="row-gallery">
+  <div class="column-gallery">
+    <img src="picture/gallery 1.jpeg" alt="Intern" data-date="18 September 2026" style="width:100%" onclick="myFunction(this);">
+  </div>
+  <div class="column-gallery">
+    <div class="column-gallery">
+    <img src="picture/gallery 2.jpeg" alt="Ghazal" data-date="8 July 2025" style="width:100%" onclick="myFunction(this);">
+  </div>
+  </div>
+  <div class="column-gallery">
+    <img src="picture/gallery 4.jpeg" alt="Boys" data-date="13 April 2025" style="width:100%" onclick="myFunction(this);">
+  </div>
+  <div class="column-gallery">
+    <img src="picture/gallery 7.jpeg" alt="5 GKT" style="width:100%" onclick="myFunction(this);">
+  </div>
+  <div class="column-gallery">
+    <img src="picture/gallery 8.jpeg" alt="4 friends" style="width:100%" onclick="myFunction(this);">
+  </div>
+  <div class="column-gallery">
+    <img src="picture/gallery 9.jpeg" alt="Last Day Part Time" style="width:100%" onclick="myFunction(this);">
+  </div>
+  <div class="column-gallery">
+    <video width="400" controls>
+      <source src="ghazal.mp4" type="video/mp4">
+    </video>
+  </div>
+</div>
+
+<div class="container-gallery">
+  <span onclick="this.parentElement.style.display='none'" class="closebtn">&times;</span>
+  <img id="expandedImg" style="width:100%">
+  <div id="imgtext"></div>
+</div>
+
+<!--Script for Expanding Image-->
+<script>
+function myFunction(imgs) {
+    var expandImg = document.getElementById("expandedImg");
+    var imgText = document.getElementById("imgtext");
+
+    expandImg.src = imgs.src;
+
+    if (imgs.dataset.date) {
+        imgText.innerHTML = `
+            <strong>${imgs.alt}</strong><br>
+            <span>Date taken: ${imgs.dataset.date}</span>
+        `;
+    } else {
+        imgText.innerHTML = `<strong>${imgs.alt}</strong>`;
+    }
+
+    expandImg.parentElement.style.display = "block";
+}
+</script>
+
+<br>
+
+<div class="audio">
+    <audio controls autoplay>
+        <h2>My favourite song</h2>
+        <source src="Yiruma, (이루마) - River Flows in You.mp3">
+    </audio>
+</div>
+
+
+<footer>
+  <p>© 2026 Made Original by Haziq</p>
+  <p>Created: 10.11.2026</p>
+  <p>Last updated: 7.13.2026</p>
+</footer>
+
+</body>
+</html>
